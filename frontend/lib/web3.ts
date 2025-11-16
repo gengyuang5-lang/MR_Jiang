@@ -1,5 +1,5 @@
 import { ethers } from "ethers";
-import { CONTRACT_ADDRESSES, INSURANCE_ABI, WEATHER_ORACLE_ABI } from "./contracts";
+import { CONTRACT_ADDRESSES, INSURANCE_ABI, WEATHER_ORACLE_ABI, INSURANCE_POOL_ABI } from "./contracts";
 
 export async function connectWallet() {
   if (typeof window.ethereum !== "undefined") {
@@ -46,9 +46,27 @@ export function getInsuranceContract(signer: ethers.Signer) {
 }
 
 export function getWeatherOracleContract(signer: ethers.Signer) {
+  if (!CONTRACT_ADDRESSES.WEATHER_ORACLE || CONTRACT_ADDRESSES.WEATHER_ORACLE === "") {
+    throw new Error(
+      "天气预言机合约地址未配置。请先在 .env.local 文件中配置 NEXT_PUBLIC_WEATHER_ORACLE_ADDRESS，然后重新启动开发服务器。"
+    );
+  }
   return new ethers.Contract(
     CONTRACT_ADDRESSES.WEATHER_ORACLE,
     WEATHER_ORACLE_ABI,
+    signer
+  );
+}
+
+export function getInsurancePoolContract(signer: ethers.Signer) {
+  if (!CONTRACT_ADDRESSES.INSURANCE_POOL || CONTRACT_ADDRESSES.INSURANCE_POOL === "") {
+    throw new Error(
+      "保险资金池合约地址未配置。请先在 .env.local 文件中配置 NEXT_PUBLIC_INSURANCE_POOL_ADDRESS，然后重新启动开发服务器。"
+    );
+  }
+  return new ethers.Contract(
+    CONTRACT_ADDRESSES.INSURANCE_POOL,
+    INSURANCE_POOL_ABI,
     signer
   );
 }

@@ -14,11 +14,19 @@ export default function Home() {
               <h1 className="text-2xl font-bold text-gray-900">
                 🌾 AgriChain Insurance
               </h1>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-gray-800">
                 Blockchain-based Agricultural Weather Insurance
               </p>
             </div>
-            <WalletConnect />
+            <div className="flex items-center gap-4">
+              <a
+                href="/test"
+                className="text-blue-600 hover:text-blue-800 font-medium text-sm"
+              >
+                🧪 测试面板
+              </a>
+              <WalletConnect />
+            </div>
           </div>
         </div>
       </header>
@@ -28,7 +36,7 @@ export default function Home() {
           <h2 className="text-3xl font-bold text-gray-900 mb-2">
             Protect Your Crops with Smart Insurance
           </h2>
-          <p className="text-gray-600">
+          <p className="text-gray-800">
             Automated, transparent, and affordable weather insurance powered by
             blockchain technology. Get instant payouts when weather conditions
             trigger your policy.
@@ -40,8 +48,8 @@ export default function Home() {
             <CreatePolicy />
           </div>
           <div className="bg-white p-6 rounded-lg shadow-md">
-            <h3 className="text-xl font-bold mb-4">How It Works</h3>
-            <ol className="space-y-3 text-gray-700">
+            <h3 className="text-xl font-bold text-gray-900 mb-4">How It Works</h3>
+            <ol className="space-y-3 text-gray-800">
               <li className="flex items-start">
                 <span className="font-bold text-blue-600 mr-2">1.</span>
                 <span>
@@ -80,7 +88,7 @@ export default function Home() {
 
       <footer className="bg-white border-t border-gray-200 mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <p className="text-center text-sm text-gray-600">
+          <p className="text-center text-sm text-gray-800">
             AgriChain Insurance - Built on Ethereum Sepolia Testnet | CDS528
             Group Project
           </p>

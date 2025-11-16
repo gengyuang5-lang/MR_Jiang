@@ -17,7 +17,7 @@ const MapComponent = dynamic(
     ssr: false,
     loading: () => (
       <div className="w-full h-64 bg-gray-200 rounded-lg flex items-center justify-center">
-        <p className="text-gray-500">Loading map...</p>
+        <p className="text-gray-700">Loading map...</p>
       </div>
     ),
   }
@@ -44,7 +44,7 @@ export default function LocationMapPicker({
   if (!mounted) {
     return (
       <div className="w-full h-64 bg-gray-200 rounded-lg flex items-center justify-center">
-        <p className="text-gray-500">Loading map...</p>
+        <p className="text-gray-700">Loading map...</p>
       </div>
     );
   }
@@ -52,7 +52,7 @@ export default function LocationMapPicker({
   return (
     <div className="w-full">
       <div className="mb-2">
-        <p className="text-sm text-gray-600">
+        <p className="text-sm font-medium text-gray-800">
           Click on the map to select your location
         </p>
       </div>
@@ -63,8 +63,8 @@ export default function LocationMapPicker({
         />
       </div>
       {selectedPosition && (
-        <div className="mt-2 p-2 bg-green-50 border border-green-200 rounded text-sm text-green-700">
-          <span className="font-semibold">✓ 位置已选择:</span> 纬度 {selectedPosition[0].toFixed(4)}, 经度 {selectedPosition[1].toFixed(4)}
+        <div className="mt-2 p-2 bg-green-50 border border-green-300 rounded text-sm text-green-900">
+          <span className="font-bold">✓ 位置已选择:</span> <span className="font-semibold">纬度 {selectedPosition[0].toFixed(4)}, 经度 {selectedPosition[1].toFixed(4)}</span>
         </div>
       )}
     </div>

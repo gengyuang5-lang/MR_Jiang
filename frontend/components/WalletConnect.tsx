@@ -79,7 +79,7 @@ export default function WalletConnect() {
             <div className="font-semibold text-green-800">
               {formatAddress(account)}
             </div>
-            <div className="text-xs text-green-600">
+            <div className="text-xs text-green-800 font-medium">
               {parseFloat(balance).toFixed(4)} ETH
             </div>
           </div>
